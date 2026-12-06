@@ -54,7 +54,7 @@ ring = "0.17"
 # Only to make the RSA key for RS256 once: `ring` signs with it, but cannot make one. Every
 # signature is `ring`'s, so the `rsa` crate's timing issue with private-key operations
 # (RUSTSEC-2023-0071) never meets anything an attacker can time.
-rsa = { version = "0.9", default-features = false, features = ["std"] }
+rsa = { version = "0.10", default-features = false, features = ["std"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 # Bundled SQLite, so the server never depends on whichever libsqlite3 is around.
 rusqlite = { version = "0.41", features = ["bundled"] }
