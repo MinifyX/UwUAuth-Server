@@ -3,7 +3,7 @@ import { AppIcon } from '../components/AppIcon';
 import { Loading } from '../components/bits';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { Centered } from '../components/Shell';
 import { api, ApiError, seg } from '../lib/api';
 import { SCOPES, shownScopes } from '../lib/apps';

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { AppIcon } from '../components/AppIcon';
 import { CopyField } from '../components/bits';
 import { FormError, Row, Section, Toggle } from '../components/controls';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { Picker, type Choice } from '../components/Picker';
 import { PageTitle } from '../components/Shell';
 import { UriList } from '../components/UriList';

@@ -7,7 +7,7 @@ import { copy } from '../lib/clipboard';
 import { ago, day, when } from '../lib/format';
 import { t, useLanguage } from '../lib/i18n';
 import { Icon } from './Icon';
-import { NyuScene, type SceneName } from './nyu/scenes';
+import { NyuScene, type NyuSceneName } from '@uwusuite/design';
 import { Qr } from './Qr';
 
 /** A person's picture, or their blob: the same seed (username) gives the same blob everywhere. */
@@ -39,7 +39,7 @@ export function Empty({
   title,
   children,
 }: {
-  scene?: SceneName;
+  scene?: NyuSceneName;
   title?: string;
   children?: ReactNode;
 }) {
@@ -128,12 +128,21 @@ export function LinkShare({
 export function Ago({ iso, prefix }: { iso: string | null | undefined; prefix?: string }) {
   useLanguage();
   const text = ago(iso);
-  return <span title={iso ? when(iso) : undefined}>{prefix ? `${prefix} ${text}` : text}</span>;
+  // <time>: the suite gives it tabular figures, so a ticking "vor 3 Min." does not jump.
+  return (
+    <time dateTime={iso ?? undefined} title={iso ? when(iso) : undefined}>
+      {prefix ? `${prefix} ${text}` : text}
+    </time>
+  );
 }
 
 export function Day({ iso }: { iso: string | null | undefined }) {
   useLanguage();
-  return <span title={iso ? when(iso) : undefined}>{day(iso)}</span>;
+  return (
+    <time dateTime={iso ?? undefined} title={iso ? when(iso) : undefined}>
+      {day(iso)}
+    </time>
+  );
 }
 
 /** A small label next to a name. */

@@ -2,7 +2,7 @@ import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'reac
 import { Loading } from '../components/bits';
 import { FormError, Segmented } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { PasswordInput } from '../components/PasswordInput';
 import { Centered } from '../components/Shell';
 import { api, ApiError, seg } from '../lib/api';
@@ -51,7 +51,8 @@ export function LinkPage({ purpose }: { purpose: Purpose }) {
     const gone = error instanceof ApiError && (error.code === 'link_gone' || error.status === 404);
     return (
       <Centered>
-        <NyuScene name="sad" className="center-scene" />
+        {/* A real error stays plain text; only an old link gets Nyu. */}
+        {gone && <NyuScene name="sad" className="center-scene" />}
         <h1 className="card-title">
           {gone ? t('Dieser Link geht nicht mehr') : t('Das hat nicht geklappt')}
         </h1>

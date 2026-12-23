@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { Nyu } from '../components/nyu/Nyu';
+import { Nyu } from '@uwusuite/design';
 import { PasswordInput } from '../components/PasswordInput';
 import { Centered } from '../components/Shell';
 import { api } from '../lib/api';
@@ -151,7 +151,7 @@ export function SignIn() {
   return (
     <Centered title={t('Anmelden')}>
       <div className="signin-head">
-        <Nyu size={92} mood="happy" />
+        <Nyu pose="froh" size={92} />
         <h1 className="card-title">{t('Anmelden')}</h1>
         <p className="muted">
           {route.query.get('fresh') === '1'
@@ -281,7 +281,7 @@ export function SecondStep({
   return (
     <Centered title={t('Noch ein Schritt')}>
       <div className="signin-head">
-        <Nyu size={80} mood="sparkle" />
+        <Nyu pose="glitzer" size={80} />
         <h1 className="card-title">{t('Noch ein Schritt')}</h1>
         <p className="muted">
           {t('Zeig kurz, dass wirklich du es bist. So reicht ein Passwort allein nicht.')}
@@ -386,7 +386,7 @@ export function Forgot() {
   return (
     <Centered title={t('Passwort vergessen?')}>
       <div className="signin-head">
-        <Nyu size={80} mood={sent ? 'happy' : 'puzzled'} />
+        <Nyu pose={sent ? 'froh' : 'guckt'} size={80} />
         <h1 className="card-title">{t('Passwort vergessen?')}</h1>
       </div>
       {sent ? (

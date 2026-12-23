@@ -39,7 +39,7 @@ api() { curl -sf -b "$jar" -c "$jar" -H "Origin: $public" -H 'content-type: appl
 field() { python3 -c "import json,sys; print(json.load(sys.stdin)$1)"; }
 
 step "the image"
-mkdir -p "$work/dist/amd64"
+mkdir -p "$work/dist/amd64" "$work/dist/nyu"
 cp "$binary" "$work/dist/amd64/uwuauth-server"
 chmod 755 "$work/dist/amd64/uwuauth-server"
 cp -r "$root/docker" "$work/docker"

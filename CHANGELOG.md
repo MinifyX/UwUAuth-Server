@@ -3,6 +3,21 @@
 Each release gets a section here before its tag is pushed; CI copies the section into the GitHub
 release. Versions follow semver; `-beta.N` versions are pre-releases.
 
+## 0.5.0-beta.9
+
+- UwUSuite Design 2.9.3: Nyu is the painted chibi catgirl now. Her poses are private and come only
+  with the official image (served at `/nyu/`, `UWUAUTH_NYU_DIR`); a build from source shows no Nyu.
+  Real errors (server not answering, a broken link, an app sending you to a wrong address) show
+  no Nyu, only text.
+- UwUAuth has its own app icon, an ID card on a clip; it is the favicon and sits in the bar.
+- Notes at the bottom follow the suite's rules: errors stay until closed, the same note counts up
+  (×2), several stack. They stay reachable while a dialog is open.
+- Dialogs, switches, segmented choices, the password field and the name in the bar are the
+  suite's own components now; dialogs get an X to close.
+- Times like "vor 3 Min." keep their width while they change.
+- Security updates of dependencies: lettre 0.11.26 (SMTP command and header injection, panics on
+  odd server replies), serde_json 1.0.157, url 2.5.9.
+
 ## 0.5.0-beta.8
 
 - Keyboard and screen readers: the eye on the password field can be reached with Tab, the name

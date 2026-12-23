@@ -1,9 +1,8 @@
+import { Nyu, NyuScene } from '@uwusuite/design';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AppIcon } from '../components/AppIcon';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { Nyu } from '../components/nyu/Nyu';
-import { NyuScene } from '../components/nyu/scenes';
 import { Centered } from '../components/Shell';
 import { api, ApiError, seg } from '../lib/api';
 import { formatUserCode } from '../lib/apps';
@@ -139,7 +138,7 @@ export function Device({ initial }: { initial: string }) {
   return (
     <Centered>
       <div className="signin-head">
-        <Nyu size={80} mood="happy" />
+        <Nyu pose="froh" size={80} />
         <h1 className="card-title">{t('Gerät verbinden')}</h1>
         <p className="muted">
           {t('Gib den Code ein, den dein Fernseher oder dein Programm gerade zeigt.')}
