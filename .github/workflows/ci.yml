@@ -423,19 +423,18 @@ jobs:
           name: binaries
           path: dist
       - run: chmod +x dist/*/uwuauth-server
-      # Nyu's painted poses are private (MinifyX/Nyu) and never in this repository; the official
-      # image gets them from there. NYU_TOKEN: fine-grained, Contents read-only on MinifyX/Nyu only.
-      # Without the secret the folder stays empty and the image simply has no Nyu.
-      - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@b9d4d24ac024437569a2ecf0d3cfccd7f7d6e9e4 # v2.9.1
+      # Nyu's painted poses live in the public MinifyX/Nyu (all rights reserved) and never in this
+      # repository; the official image gets them from there. No token needed.
+      - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@4a5cfd566c8226bb4c284d525f8b9cb2cb2d717b # v2.12.1
         id: nyu
         with:
-          token: ${{ secrets.NYU_TOKEN }}
           path: dist/nyu
-      # A release without Nyu would take her away from every server that updates.
+          # A release without Nyu would take her away from every server that updates.
+          require: ${{ startsWith(github.ref, 'refs/tags/v') }}
       - name: A release has Nyu
         if: startsWith(github.ref, 'refs/tags/v') && steps.nyu.outputs.found != 'true'
         run: |
-          echo "No Nyu poses: set the NYU_TOKEN secret before tagging." >&2
+          echo "No Nyu poses found in MinifyX/Nyu." >&2
           exit 1
       # No QEMU: the only stage that runs anything runs on the machine that builds.
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
