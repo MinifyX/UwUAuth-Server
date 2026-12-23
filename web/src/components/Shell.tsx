@@ -1,17 +1,15 @@
-import { NavIndicator, revealFrom } from '@uwusuite/design';
+import { NavIndicator, revealFrom, Toaster } from '@uwusuite/design';
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 import { t, useLanguage } from '../lib/i18n';
-import { useToast } from '../lib/toast';
+import { toasts } from '../lib/toast';
 import { Icon, type IconName } from './Icon';
-import { Nyu } from './nyu/Nyu';
 import { ReauthHost } from './ReauthHost';
 
 /** `group` is the heading the page stands under; pages of one group follow each other. */
 export type NavItem = { path: string; label: string; icon: IconName; group?: string };
 
 /**
- * The frame around every page: the bar with Nyu and the name, and what goes on top of
+ * The frame around every page: the bar with the app's symbol and the name, and what goes on top of
  * everything — the note at the bottom and the "confirm it's you" dialog.
  */
 export function Frame({
@@ -27,7 +25,6 @@ export function Frame({
   children: ReactNode;
 }) {
   useLanguage();
-  const toast = useToast();
   return (
     <div className="shell">
       <a
@@ -44,7 +41,13 @@ export function Frame({
       <header className="topbar">
         <a className="topbar-brand" href="/">
           <span aria-hidden="true" data-uwu-reveal-origin>
-            <Nyu size={26} blink={false} />
+            <img
+              className="topbar-symbol"
+              src="/uwuauth-symbol.svg"
+              alt=""
+              width={26}
+              height={26}
+            />
           </span>
           <span className="wordmark">
             <span>UwU</span>Auth
@@ -58,14 +61,7 @@ export function Frame({
       <main className="stage" id="main" tabIndex={-1}>
         {children}
       </main>
-      {/* Beside the page, not in it: an open dialog makes the page inert, the note stays heard. */}
-      {toast &&
-        createPortal(
-          <div className="toast" data-tone={toast.tone} role="status" key={toast.id}>
-            {toast.text}
-          </div>,
-          document.body,
-        )}
+      <Toaster store={toasts} />
       <ReauthHost />
     </div>
   );

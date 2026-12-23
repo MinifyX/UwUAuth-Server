@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -7,11 +8,11 @@ import { defineConfig } from 'vite';
 const server = process.env.UWUAUTH_DEV_SERVER ?? 'http://127.0.0.1:8443';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
     proxy: Object.fromEntries(
-      ['/uwu', '/alive', '/healthz'].map((path) => [
+      ['/uwu', '/nyu', '/alive', '/healthz'].map((path) => [
         path,
         { target: server, changeOrigin: false, secure: false },
       ]),

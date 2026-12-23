@@ -3,7 +3,7 @@ import { AppIcon } from '../components/AppIcon';
 import { CopyField, Loading, SecretOnce } from '../components/bits';
 import { FormError, Row, Toggle } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { PageTitle } from '../components/Shell';
 import { UriList } from '../components/UriList';
 import { api } from '../lib/api';

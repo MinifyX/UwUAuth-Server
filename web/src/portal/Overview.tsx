@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Avatar } from '../components/bits';
 import { Section } from '../components/controls';
 import { Icon, type IconName } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { api } from '../lib/api';
 import { t, useLanguage } from '../lib/i18n';
 import { go } from '../lib/route';

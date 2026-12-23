@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { FormError, Segmented } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { Centered } from '../components/Shell';
 import { api } from '../lib/api';
 import { errorText } from '../lib/errors';

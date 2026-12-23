@@ -1,0 +1,12 @@
+/*
+ * The order of everything: the suite's Tailwind build for the package's React components (toasts,
+ * password fields), then this app's own CSS on top. The app's CSS is a layer below the utilities,
+ * so its element rules (button, input) never restyle a package component, and Tailwind only looks
+ * at the package: the app's own class names never turn into utilities.
+ */
+@layer theme, base, components, app, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '@uwusuite/design/tailwind.css';
+@import './app.css' layer(app);
+@import './pages.css' layer(app);

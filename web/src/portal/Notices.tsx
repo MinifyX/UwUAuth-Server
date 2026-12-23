@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Loading } from '../components/bits';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene, type SceneName } from '../components/nyu/scenes';
+import { NyuScene, type NyuSceneName } from '@uwusuite/design';
 import { Centered } from '../components/Shell';
 import { api, ApiError, seg } from '../lib/api';
 import { errorText } from '../lib/errors';
@@ -17,7 +17,7 @@ import { Gone } from './Consent';
 export function deniedText(
   reason: string,
   app: string | null,
-): { title: string; text: string; scene: SceneName } {
+): { title: string; text: string; scene: NyuSceneName } {
   const name = app ?? t('diese App');
   switch (reason) {
     case 'groups':

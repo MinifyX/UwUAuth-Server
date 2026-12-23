@@ -8,7 +8,7 @@
 }
 
 a {
-  color: var(--uwu-pink-ink);
+  color: var(--uwu-accent-ink);
 }
 
 ::-webkit-scrollbar {
@@ -28,7 +28,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--uwu-pink) 70%, transparent) padding-box;
+  background: color-mix(in srgb, var(--uwu-accent) 70%, transparent) padding-box;
 }
 
 /* The ring has to win over a control's own shadow (primary button, chosen segment). */
@@ -60,20 +60,34 @@ a {
   flex: none;
 }
 
-/* The suite's Nyu sizes herself with utility classes this app does not have. */
-.nyu-mark {
-  display: inline-flex;
+/* The app's symbol in the bar: the wordmark carries it, not Nyu. */
+.topbar-symbol {
+  display: block;
   flex: none;
 }
 
-.nyu-mark > svg {
-  height: 100%;
-  width: auto;
+/*
+ * Tailwind's reset, only inside the package's components (`uwu-pkg`, toasts): they are drawn with
+ * utilities that expect it, while this app's pages keep the browser's defaults.
+ */
+:where(.uwu-pkg, [data-uwu-toaster]) :where(*, ::before, ::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.uwu-pkg, [data-uwu-toaster]) :where(button, input) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
 }
 
 /* ── Buttons ───────────────────────────────────────────── */
 
-button,
+/* The package's own buttons (`uwu-pkg`, toasts) keep the suite's look, not these. */
+
+button:where(:not(.uwu-pkg *, [data-uwu-toaster] *)),
 .button-link {
   font: inherit;
   font-weight: 600;
@@ -96,33 +110,33 @@ button,
     scale var(--uwu-duration-fast) var(--uwu-ease-out);
 }
 
-button:hover:not(:disabled),
+button:where(:not(.uwu-pkg *, [data-uwu-toaster] *)):hover:not(:disabled),
 .button-link:hover {
   background: var(--uwu-elevated);
 }
 
-button:active:not(:disabled),
+button:where(:not(.uwu-pkg *, [data-uwu-toaster] *)):active:not(:disabled),
 .button-link:active {
   scale: 0.97;
 }
 
-button:disabled {
+button:where(:not(.uwu-pkg *, [data-uwu-toaster] *)):disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
 button.primary,
 .button-link.primary {
-  background: var(--uwu-pink-solid);
-  border-color: var(--uwu-pink-solid);
-  color: var(--uwu-on-pink);
+  background: var(--uwu-accent-solid);
+  border-color: var(--uwu-accent-solid);
+  color: var(--uwu-on-accent);
   box-shadow: var(--uwu-shadow-primary);
 }
 
 button.primary:hover:not(:disabled),
 .button-link.primary:hover {
-  background: var(--uwu-pink-solid-hover);
-  border-color: var(--uwu-pink-solid-hover);
+  background: var(--uwu-accent-solid-hover);
+  border-color: var(--uwu-accent-solid-hover);
 }
 
 button.danger {
@@ -177,7 +191,7 @@ button.danger-text {
   border: 0;
   border-radius: var(--uwu-radius-small);
   background: transparent;
-  color: var(--uwu-pink-ink);
+  color: var(--uwu-accent-ink);
   font-size: inherit;
 }
 
@@ -231,7 +245,7 @@ button.danger-text {
 }
 
 .wordmark span {
-  color: var(--uwu-pink-solid);
+  color: var(--uwu-brand-pink-solid);
 }
 
 .topbar-area {
@@ -240,8 +254,8 @@ button.danger-text {
   height: 22px;
   padding: 0 var(--uwu-space-2);
   border-radius: var(--uwu-radius-pill);
-  background: var(--uwu-pink-tint);
-  color: var(--uwu-pink-ink);
+  background: var(--uwu-accent-tint);
+  color: var(--uwu-accent-ink);
   font-size: var(--uwu-text-caption);
   font-weight: 600;
 }
@@ -333,13 +347,13 @@ button.danger-text {
 }
 
 .side-nav button[aria-current='page'] {
-  color: var(--uwu-pink-ink);
+  color: var(--uwu-accent-ink);
 }
 
 /* The active background: the sliding pill (NavIndicator), the row itself until it is placed. */
 .side-nav button[aria-current='page']:not([data-uwu-indicated]),
 .nav-pill {
-  background: var(--uwu-pink-tint);
+  background: var(--uwu-accent-tint);
 }
 
 /* Hovering the active row shows the pill, not the plain button hover over it. */
@@ -501,8 +515,8 @@ button.danger-text {
   margin: 0 0 var(--uwu-space-5);
   padding: var(--uwu-space-3) var(--uwu-space-4);
   border-radius: var(--uwu-radius-card);
-  background: var(--uwu-pink-tint);
-  color: var(--uwu-pink-ink);
+  background: var(--uwu-accent-tint);
+  color: var(--uwu-accent-ink);
   line-height: 1.5;
 }
 
@@ -527,7 +541,7 @@ button.danger-text {
   margin-top: var(--uwu-space-2);
   padding: var(--uwu-space-3) var(--uwu-space-4);
   border-radius: var(--uwu-radius-control);
-  background: var(--uwu-pink-tint);
+  background: var(--uwu-accent-tint);
 }
 
 .notice-block p {
@@ -610,7 +624,7 @@ button.danger-text {
 
 .segmented button[aria-checked='true'] {
   background: var(--uwu-surface);
-  color: var(--uwu-pink-ink);
+  color: var(--uwu-accent-ink);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--uwu-ink) 16%, transparent);
 }
 
@@ -640,7 +654,7 @@ button.danger-text {
 
 .toggle[aria-checked='true'],
 .toggle[aria-checked='true']:hover:not(:disabled) {
-  background: var(--uwu-pink-solid);
+  background: var(--uwu-accent-solid);
 }
 
 .toggle-thumb {
@@ -656,7 +670,7 @@ button.danger-text {
 
 .toggle[aria-checked='true'] .toggle-thumb {
   transform: translateX(20px);
-  background: var(--uwu-on-pink);
+  background: var(--uwu-on-accent);
 }
 
 /* ── Forms ─────────────────────────────────────────────── */
@@ -719,7 +733,7 @@ button.danger-text {
 .search:focus-visible,
 .inline-form input:focus-visible,
 .number-input:focus-visible {
-  border-color: var(--uwu-pink-solid);
+  border-color: var(--uwu-accent-solid);
 }
 
 .field [aria-invalid='true'] {
@@ -798,7 +812,7 @@ button.danger-text {
   margin: 0;
   width: 18px;
   height: 18px;
-  accent-color: var(--uwu-pink-solid);
+  accent-color: var(--uwu-accent-solid);
   flex: none;
 }
 
@@ -816,28 +830,6 @@ button.danger-text {
   flex: 1 1 220px;
   width: auto;
   max-width: 360px;
-}
-
-.password-input {
-  position: relative;
-  display: block;
-}
-
-.password-input input {
-  padding-right: 48px;
-}
-
-.password-input .icon-button {
-  position: absolute;
-  right: var(--uwu-space-1);
-  top: 4px;
-}
-
-.caps-hint {
-  display: block;
-  margin-top: var(--uwu-space-1);
-  font-size: var(--uwu-text-caption);
-  color: var(--uwu-warning-ink);
 }
 
 .code-input {
@@ -958,37 +950,6 @@ button.danger-text {
   line-height: 1.55;
 }
 
-/* ── Toast ─────────────────────────────────────────────── */
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: var(--uwu-space-6);
-  translate: -50% 0;
-  z-index: var(--uwu-z-toast);
-  max-width: min(440px, calc(100% - 32px));
-  padding: var(--uwu-space-3) var(--uwu-space-4);
-  border-radius: var(--uwu-radius-card);
-  background: var(--uwu-toast);
-  color: var(--uwu-toast-ink);
-  font-size: var(--uwu-text-meta);
-  font-weight: 600;
-  box-shadow: var(--uwu-shadow-float);
-  animation: toast-in var(--uwu-duration-enter) var(--uwu-ease-out);
-}
-
-/* An error is said in the text; the bar only marks it as well. */
-.toast[data-tone='error'] {
-  border-left: 4px solid var(--uwu-toast-danger);
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    translate: -50% 8px;
-  }
-}
-
 /* ── Small pieces ──────────────────────────────────────── */
 
 .badge {
@@ -998,8 +959,8 @@ button.danger-text {
   margin-left: var(--uwu-space-2);
   padding: 0 var(--uwu-space-2);
   border-radius: var(--uwu-radius-pill);
-  background: var(--uwu-pink-tint);
-  color: var(--uwu-pink-ink);
+  background: var(--uwu-accent-tint);
+  color: var(--uwu-accent-ink);
   font-size: var(--uwu-text-caption);
   font-weight: 600;
   vertical-align: middle;
@@ -1053,7 +1014,8 @@ button.danger-text {
 }
 
 .empty-scene {
-  width: min(220px, 70%);
+  height: 140px;
+  width: auto;
 }
 
 .empty-title {
@@ -1156,9 +1118,9 @@ button.danger-text {
 .chip {
   min-height: 32px;
   padding: 0 var(--uwu-space-3) 0 var(--uwu-space-1);
-  background: var(--uwu-pink-tint);
+  background: var(--uwu-accent-tint);
   border-color: transparent;
-  color: var(--uwu-pink-ink);
+  color: var(--uwu-accent-ink);
   font-size: var(--uwu-text-caption);
   max-width: 100%;
 }
@@ -1170,7 +1132,7 @@ button.danger-text {
 }
 
 .chip:hover:not(:disabled) {
-  background: var(--uwu-pink-tint-strong);
+  background: var(--uwu-accent-tint-strong);
 }
 
 .chip .icon:first-child {
@@ -1281,10 +1243,5 @@ button.danger-text {
 
   .modal {
     padding: var(--uwu-space-5) var(--uwu-space-4) var(--uwu-space-4);
-  }
-
-  .toast {
-    top: var(--uwu-space-4);
-    bottom: auto;
   }
 }

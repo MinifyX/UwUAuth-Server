@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { Centered } from '../components/Shell';
 import { errorText } from '../lib/errors';
 import { t, useLanguage } from '../lib/i18n';

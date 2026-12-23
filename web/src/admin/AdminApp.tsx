@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Loading } from '../components/bits';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '../components/nyu/scenes';
+import { NyuScene } from '@uwusuite/design';
 import { Centered, Frame, Layout, type NavItem } from '../components/Shell';
 import { errorText } from '../lib/errors';
 import { N_, t, useLanguage } from '../lib/i18n';

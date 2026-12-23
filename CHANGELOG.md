@@ -3,6 +3,15 @@
 Each release gets a section here before its tag is pushed; CI copies the section into the GitHub
 release. Versions follow semver; `-beta.N` versions are pre-releases.
 
+## Unreleased
+
+- UwUSuite Design 2.9.1: Nyu is the painted chibi catgirl now. Her poses are private and come only
+  with the official image (served at `/nyu/`, `UWUAUTH_NYU_DIR`); a build from source shows no Nyu.
+  The bar carries the app's symbol instead of Nyu.
+- Notes at the bottom follow the suite's rules: errors stay until closed, the same note counts up
+  (×2), several stack.
+- The password field is the suite's; times like "vor 3 Min." keep their width while they change.
+
 ## 0.5.0-beta.8
 
 - Keyboard and screen readers: the eye on the password field can be reached with Tab, the name

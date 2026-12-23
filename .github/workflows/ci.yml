@@ -284,6 +284,7 @@ jobs:
       - name: Three versions, only on this machine
         run: |
           chmod +x dist/*/uwuauth-server
+          mkdir -p dist/nyu # no Nyu in these test images
           # Two of the same build under two version numbers, and one that never comes up.
           docker build -q -f docker/Dockerfile.release \
             --label org.opencontainers.image.version=0.0.1 -t "$IMAGE:0.0.1" .
@@ -422,6 +423,13 @@ jobs:
           name: binaries
           path: dist
       - run: chmod +x dist/*/uwuauth-server
+      # Nyu's painted poses are private (MinifyX/Nyu) and never in this repository; the official
+      # image gets them from there. NYU_TOKEN: fine-grained, Contents read-only on MinifyX/Nyu only.
+      # Without the secret the folder stays empty and the image simply has no Nyu.
+      - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@b9d4d24ac024437569a2ecf0d3cfccd7f7d6e9e4 # v2.9.1
+        with:
+          token: ${{ secrets.NYU_TOKEN }}
+          path: dist/nyu
       # No QEMU: the only stage that runs anything runs on the machine that builds.
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
