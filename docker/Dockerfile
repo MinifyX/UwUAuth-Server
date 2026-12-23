@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 
 # Debian still has the tools distroless does not: make /data, owned by the user the server
 # runs as.
-FROM debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS prep
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS prep
 COPY --from=build /usr/local/bin/uwuauth-server /usr/local/bin/uwuauth-server
 RUN chmod 755 /usr/local/bin/uwuauth-server \
  && install -d -o 10001 -g 10001 /data
@@ -42,7 +42,7 @@ RUN chmod 755 /usr/local/bin/uwuauth-server \
 # manager, so a break-in has almost nothing to build on. Pinned by digest; cc-debian13 is
 # trixie, so its glibc matches the build. The server opens one port above 1024 and writes one
 # directory, so it needs no capability at all and no root.
-FROM gcr.io/distroless/cc-debian13@sha256:e1f5543d45a2cd7c02a5b43dda5f0ff30729b4832113759d01ed39b0b152cddb
+FROM gcr.io/distroless/cc-debian13@sha256:d3060f1f46d2e4b2e11b5dfc1244df4402ec9f3e3cc2ecca5eae6bd1ee76890a
 COPY --from=prep /usr/local/bin/ /usr/local/bin/
 COPY --from=prep --chown=10001:10001 /data /data
 USER 10001:10001

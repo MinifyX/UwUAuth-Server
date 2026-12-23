@@ -3,6 +3,12 @@
 Each release gets a section here before its tag is pushed; CI copies the section into the GitHub
 release. Versions follow semver; `-beta.N` versions are pre-releases.
 
+## 0.5.0-beta.10
+
+- Container image on the current distroless base (glibc security update, CVE-2026-136270, plus
+  OpenSSL and zstd fixes). 0.5.0-beta.9 was tagged but its image stopped at the vulnerability
+  scan and was never published; this release contains everything listed for 0.5.0-beta.9 below.
+
 ## 0.5.0-beta.9
 
 - UwUSuite Design 2.12.1: Nyu is the painted chibi catgirl now. Her poses (all rights reserved)
