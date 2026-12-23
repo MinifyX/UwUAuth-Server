@@ -18,7 +18,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@uwusuite/design": "https://github.com/MinifyX/UwUSuite-Design/releases/download/v2.9.1/uwusuite-design-2.9.1.tgz",
+    "@uwusuite/design": "https://github.com/MinifyX/UwUSuite-Design/releases/download/v2.9.3/uwusuite-design-2.9.3.tgz",
     "lucide-react": "^1.70.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
