@@ -1,3 +1,4 @@
+import { Segmented as PackageSegmented, Switch } from '@uwusuite/design';
 import { useState, type ReactNode } from 'react';
 import { errorText } from '../lib/errors';
 import { toast } from '../lib/toast';
@@ -23,12 +24,10 @@ export function Row({
   );
 }
 
+/** The package's segmented control; `wide` fills the row. */
 export function Segmented<T extends string | number>({
-  label,
-  value,
-  options,
-  onChange,
   wide,
+  ...props
 }: {
   label: string;
   value: T;
@@ -37,55 +36,23 @@ export function Segmented<T extends string | number>({
   wide?: boolean;
 }) {
   return (
-    <div className={wide ? 'segmented wide' : 'segmented'} role="radiogroup" aria-label={label}>
-      {options.map((option, at) => (
-        <button
-          key={String(option.value)}
-          type="button"
-          role="radio"
-          aria-checked={option.value === value}
-          // One tab stop for the group; the arrow keys choose, as with native radio buttons.
-          tabIndex={option.value === value ? 0 : -1}
-          onClick={() => onChange(option.value)}
-          onKeyDown={(event) => {
-            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-            if (!step) return;
-            event.preventDefault();
-            const next = (at + step + options.length) % options.length;
-            onChange(options[next]!.value);
-            (event.currentTarget.parentElement?.children[next] as HTMLElement).focus();
-          }}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+    <span className={wide ? 'uwu-pkg segmented-wide' : 'uwu-pkg pkg-slot'}>
+      <PackageSegmented {...props} />
+    </span>
   );
 }
 
-export function Toggle({
-  label,
-  checked,
-  onChange,
-  disabled,
-}: {
+/** The package's switch. */
+export function Toggle(props: {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
   return (
-    <button
-      type="button"
-      role="switch"
-      className="toggle"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-    >
-      <span className="toggle-thumb" />
-    </button>
+    <span className="uwu-pkg pkg-slot">
+      <Switch {...props} />
+    </span>
   );
 }
 

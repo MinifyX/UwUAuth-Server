@@ -51,7 +51,8 @@ export function LinkPage({ purpose }: { purpose: Purpose }) {
     const gone = error instanceof ApiError && (error.code === 'link_gone' || error.status === 404);
     return (
       <Centered>
-        <NyuScene name="sad" className="center-scene" />
+        {/* A real error stays plain text; only an old link gets Nyu. */}
+        {gone && <NyuScene name="sad" className="center-scene" />}
         <h1 className="card-title">
           {gone ? t('Dieser Link geht nicht mehr') : t('Das hat nicht geklappt')}
         </h1>

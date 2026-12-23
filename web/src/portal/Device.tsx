@@ -1,9 +1,8 @@
+import { Nyu, NyuScene } from '@uwusuite/design';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AppIcon } from '../components/AppIcon';
 import { FormError } from '../components/controls';
 import { Icon } from '../components/Icon';
-import { Nyu } from '@uwusuite/design';
-import { NyuScene } from '@uwusuite/design';
 import { Centered } from '../components/Shell';
 import { api, ApiError, seg } from '../lib/api';
 import { formatUserCode } from '../lib/apps';

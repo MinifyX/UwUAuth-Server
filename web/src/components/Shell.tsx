@@ -1,4 +1,4 @@
-import { NavIndicator, revealFrom, Toaster } from '@uwusuite/design';
+import { NavIndicator, revealFrom, Toaster, Wordmark } from '@uwusuite/design';
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { t, useLanguage } from '../lib/i18n';
 import { toasts } from '../lib/toast';
@@ -40,18 +40,11 @@ export function Frame({
       </a>
       <header className="topbar">
         <a className="topbar-brand" href="/">
-          <span aria-hidden="true" data-uwu-reveal-origin>
-            <img
-              className="topbar-symbol"
-              src="/uwuauth-symbol.svg"
-              alt=""
-              width={26}
-              height={26}
-            />
-          </span>
-          <span className="wordmark">
-            <span>UwU</span>Auth
-          </span>
+          <Wordmark
+            className="wordmark"
+            product="Auth"
+            icon={<img src="/favicon.svg" alt="" width={26} height={26} data-uwu-reveal-origin />}
+          />
           {area && <span className="topbar-area">{area}</span>}
           {organization && <span className="topbar-org">{organization}</span>}
         </a>

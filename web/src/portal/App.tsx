@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Loading } from '../components/bits';
 import { Icon } from '../components/Icon';
-import { NyuScene } from '@uwusuite/design';
 import { Centered, Frame } from '../components/Shell';
 import { errorText } from '../lib/errors';
 import { t, useLanguage } from '../lib/i18n';
@@ -67,7 +66,6 @@ export function App() {
   else if (error && me === undefined)
     body = (
       <Centered>
-        <NyuScene name="sad" className="center-scene" />
         <h1 className="card-title">{t('Der Server antwortet nicht')}</h1>
         <p className="dialog-lead">{error}</p>
         <button type="button" className="primary" onClick={() => location.reload()}>

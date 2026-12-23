@@ -171,7 +171,6 @@ export function OAuthError({ reason, app }: { reason: string; app: string | null
   else text = t('Die App hat eine Anfrage geschickt, mit der UwUAuth nichts anfangen kann.');
   return (
     <Centered>
-      <NyuScene name="puzzled" className="center-scene" />
       <h1 className="card-title">{t('Mit der App stimmt etwas nicht')}</h1>
       <p className="dialog-lead">{text}</p>
       <p className="field-hint">
