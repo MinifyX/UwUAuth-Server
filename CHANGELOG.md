@@ -5,8 +5,8 @@ release. Versions follow semver; `-beta.N` versions are pre-releases.
 
 ## 0.5.0-beta.9
 
-- UwUSuite Design 2.9.3: Nyu is the painted chibi catgirl now. Her poses are private and come only
-  with the official image (served at `/nyu/`, `UWUAUTH_NYU_DIR`); a build from source shows no Nyu.
+- UwUSuite Design 2.12.1: Nyu is the painted chibi catgirl now. Her poses (all rights reserved)
+  are not part of this repository and come only with the official image (served at `/nyu/`, `UWUAUTH_NYU_DIR`); a build from source shows no Nyu.
   Real errors (server not answering, a broken link, an app sending you to a wrong address) show
   no Nyu, only text.
 - UwUAuth has its own app icon, an ID card on a clip; it is the favicon and sits in the bar.
